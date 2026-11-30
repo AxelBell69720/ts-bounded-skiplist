@@ -62,3 +62,10 @@ Because the structure is bounded, `maxLevel` is a hard ceiling, not a target. If
 levels carry more of the search work. The implementation still returns correct results, but the
 search path lengthens. The default of `16` is a reasonable starting point for sets up to a few
 hundred thousand elements.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
